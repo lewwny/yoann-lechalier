@@ -1,0 +1,139 @@
+---
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import { site } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Chemin relatif de la page courante, ex "/" ou "/mentions-legales" */
+  path?: string;
+  /** N'affiche pas le JSON-LD LocalBusiness (ex : pages secondaires) */
+  noBusinessSchema?: boolean;
+}
+
+const {
+  title = `${site.name} — ${site.tagline} à Gaillon (27)`,
+  description = "Yoann Lechalier, artisan électricien à Gaillon (27). Installation, rénovation, mise aux normes NF C 15-100, éclairage, chauffage électrique et dépannage 24/7. Devis gratuit dans l'Eure.",
+  path = "/",
+  noBusinessSchema = false,
+} = Astro.props;
+
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL("/og-image.png", site.url).href;
+
+// --- Schema.org : Electrician (sous-type de LocalBusiness) ---
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "Electrician",
+  "@id": `${site.url}/#business`,
+  name: `${site.name} — ${site.company}`,
+  description,
+  url: site.url,
+  telephone: site.phoneE164,
+  email: site.email,
+  image: ogImage,
+  logo: new URL("/favicon.svg", site.url).href,
+  sameAs: [site.links.facebook],
+  priceRange: "€€",
+  foundingDate: String(site.since),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    postalCode: site.address.postalCode,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    addressCountry: site.address.country,
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: site.geo.latitude,
+    longitude: site.geo.longitude,
+  },
+  hasMap: site.mapsUrl,
+  areaServed: site.areaServed.map((name) => ({ "@type": "City", name })),
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: site.openingHoursSpec.days,
+      opens: site.openingHoursSpec.opens,
+      closes: site.openingHoursSpec.closes,
+    },
+  ],
+  knowsAbout: [
+    "Installation électrique",
+    "Rénovation électrique",
+    "Mise en conformité NF C 15-100",
+    "Éclairage intérieur et extérieur",
+    "Chauffage électrique",
+    "Dépannage électrique",
+    "Solutions connectées",
+  ],
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: `${site.name} — ${site.company}`,
+  url: site.url,
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#18181B" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${site.name} ${site.tagline}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Favicons -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- JSON-LD -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(websiteSchema)}
+    />
+    {
+      !noBusinessSchema && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(businessSchema)}
+        />
+      )
+    }
+  </head>
+  <body>
+    <a href="#contenu" class="skip-link">Aller au contenu</a>
+    <slot />
+  </body>
+</html>

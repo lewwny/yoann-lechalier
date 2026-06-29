@@ -1,0 +1,223 @@
+---
+import { site } from "../data/site";
+
+const projectTypes = [
+  "Installation électrique",
+  "Rénovation / extension",
+  "Mise aux normes (NF C 15-100)",
+  "Éclairage intérieur / extérieur",
+  "Dépannage / urgence",
+  "Chauffage électrique",
+  "Solutions connectées",
+  "Autre / je ne sais pas",
+];
+---
+
+<section id="contact" class="scroll-mt-24 bg-ink-900 py-20 text-cream-100 sm:py-24">
+  <div class="container-x">
+    <div class="max-w-2xl">
+      <p class="eyebrow text-amber-400">
+        <span class="h-px w-8 bg-amber-400"></span>
+        Contact & devis gratuit
+      </p>
+      <h2 class="mt-4 text-3xl text-cream-50 sm:text-4xl">
+        Parlons de votre projet
+      </h2>
+      <p class="mt-5 text-lg leading-relaxed text-cream-200/85">
+        Décrivez votre besoin : Yoann vous recontacte rapidement avec un devis
+        gratuit et sans engagement.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+      <!-- Formulaire Netlify -->
+      <div class="rounded-card bg-cream-50 p-7 text-ink-800 shadow-lift sm:p-9">
+        <form
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          action="/merci"
+          class="space-y-5"
+        >
+          <!-- Champs techniques Netlify -->
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hidden">
+            <label>
+              Ne pas remplir : <input name="bot-field" />
+            </label>
+          </p>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="nom" class="mb-1.5 block font-display text-sm font-semibold text-ink-900">
+                Nom complet *
+              </label>
+              <input
+                type="text"
+                id="nom"
+                name="nom"
+                required
+                autocomplete="name"
+                class="w-full rounded-lg border border-ink-900/15 bg-white px-4 py-3 text-ink-900 placeholder:text-ink-700/50 focus:border-amber-500"
+                placeholder="Jean Dupont"
+              />
+            </div>
+            <div>
+              <label for="telephone" class="mb-1.5 block font-display text-sm font-semibold text-ink-900">
+                Téléphone *
+              </label>
+              <input
+                type="tel"
+                id="telephone"
+                name="telephone"
+                required
+                autocomplete="tel"
+                class="w-full rounded-lg border border-ink-900/15 bg-white px-4 py-3 text-ink-900 placeholder:text-ink-700/50 focus:border-amber-500"
+                placeholder="06 12 34 56 78"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="email" class="mb-1.5 block font-display text-sm font-semibold text-ink-900">
+              Email *
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              autocomplete="email"
+              class="w-full rounded-lg border border-ink-900/15 bg-white px-4 py-3 text-ink-900 placeholder:text-ink-700/50 focus:border-amber-500"
+              placeholder="vous@exemple.fr"
+            />
+          </div>
+
+          <div>
+            <label for="projet" class="mb-1.5 block font-display text-sm font-semibold text-ink-900">
+              Type de projet *
+            </label>
+            <select
+              id="projet"
+              name="type_de_projet"
+              required
+              class="w-full rounded-lg border border-ink-900/15 bg-white px-4 py-3 text-ink-900 focus:border-amber-500"
+            >
+              <option value="" disabled selected>Sélectionnez…</option>
+              {projectTypes.map((type) => <option value={type}>{type}</option>)}
+            </select>
+          </div>
+
+          <div>
+            <label for="message" class="mb-1.5 block font-display text-sm font-semibold text-ink-900">
+              Votre message *
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              required
+              class="w-full rounded-lg border border-ink-900/15 bg-white px-4 py-3 text-ink-900 placeholder:text-ink-700/50 focus:border-amber-500"
+              placeholder="Décrivez votre besoin, l'adresse du chantier, vos délais…"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full text-base">
+            Envoyer ma demande de devis
+          </button>
+
+          <p class="text-center text-xs text-ink-700">
+            Vos données sont utilisées uniquement pour traiter votre demande.
+            Voir les <a href="/mentions-legales" class="underline">mentions légales</a>.
+          </p>
+        </form>
+      </div>
+
+      <!-- Coordonnées + carte -->
+      <div class="space-y-6">
+        <ul class="space-y-5">
+          <li class="flex items-start gap-4">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-ink-950">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <div>
+              <p class="font-display font-semibold text-cream-50">Téléphone</p>
+              <a href={`tel:${site.phoneE164}`} class="text-cream-200/85 hover:text-amber-400">
+                {site.phone}
+              </a>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-ink-950">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+            </span>
+            <div>
+              <p class="font-display font-semibold text-cream-50">Email</p>
+              <a href={`mailto:${site.email}`} class="break-all text-cream-200/85 hover:text-amber-400">
+                {site.email}
+              </a>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-ink-950">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <p class="font-display font-semibold text-cream-50">Adresse</p>
+              <address class="not-italic text-cream-200/85">
+                {site.address.street}<br />
+                {site.address.postalCode} {site.address.city}
+              </address>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-ink-950">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <div>
+              <p class="font-display font-semibold text-cream-50">Horaires</p>
+              <ul class="text-cream-200/85">
+                {site.openingHours.map((h) => (
+                  <li>{h.days} : {h.hours}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Carte statique légère (RGPD-friendly) -->
+        <a
+          href={site.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group relative block overflow-hidden rounded-card border border-cream-100/15"
+          aria-label="Ouvrir l'adresse dans Google Maps"
+        >
+          <svg viewBox="0 0 600 280" class="h-48 w-full sm:h-56" role="img" aria-label={`Carte de localisation à ${site.address.city}`}>
+            <rect width="600" height="280" fill="#0A0A0A" />
+            <g stroke="#262626" stroke-width="2" fill="none">
+              <path d="M0 60 H600 M0 140 H600 M0 220 H600" />
+              <path d="M120 0 V280 M300 0 V280 M460 0 V280" />
+              <path d="M0 20 L160 110 L320 60 L480 170 L600 130" stroke="#3a3a3a" stroke-width="6" />
+              <path d="M60 280 L200 160 L260 200 L420 40" stroke="#3a3a3a" stroke-width="6" />
+            </g>
+            <g>
+              <circle cx="300" cy="140" r="34" fill="#F4A024" opacity="0.18" />
+              <circle cx="300" cy="140" r="20" fill="#F4A024" opacity="0.3" />
+              <path d="M300 116 a14 14 0 0 1 14 14 c0 10-14 24-14 24 s-14-14-14-24 a14 14 0 0 1 14-14 z" fill="#F4A024" />
+              <circle cx="300" cy="130" r="5" fill="#0A0A0A" />
+            </g>
+          </svg>
+          <span class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-ink-950/85 px-4 py-3 text-sm font-semibold text-cream-50 backdrop-blur-sm">
+            {site.address.city} ({site.address.postalCode})
+            <span class="inline-flex items-center gap-1 text-amber-400 group-hover:underline">
+              Ouvrir dans Maps
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

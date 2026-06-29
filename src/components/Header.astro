@@ -1,0 +1,200 @@
+---
+import Logo from "./Logo.astro";
+import { site } from "../data/site";
+
+// Liens préfixés par "/" pour fonctionner depuis n'importe quelle page
+// (ex : /mentions-legales → retour à l'accueil puis défilement vers l'ancre).
+const navLinks = [
+  { href: "/#a-propos", label: "À propos" },
+  { href: "/#services", label: "Services" },
+  { href: "/#contact", label: "Contact" },
+];
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-ink-900/10 bg-cream-100/85 backdrop-blur-md"
+>
+  <div class="container-x flex h-[4.5rem] items-center justify-between gap-4">
+    <a href="/#top" class="rounded-lg" aria-label={`${site.name}, accueil`}>
+      <Logo variant="full" tone="dark" />
+    </a>
+
+    <!-- Navigation desktop -->
+    <nav aria-label="Navigation principale" class="hidden lg:block">
+      <ul class="flex items-center gap-8">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="font-display text-sm font-medium text-ink-700 transition-colors hover:text-ink-900"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={`tel:${site.phoneE164}`}
+        class="hidden items-center gap-2 font-display text-sm font-semibold text-ink-900 sm:inline-flex"
+      >
+        <svg class="h-4 w-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        {site.phone}
+      </a>
+      <a href="/#contact" class="btn btn-primary hidden text-sm md:inline-flex">
+        Devis gratuit
+      </a>
+
+      <!-- Bouton menu mobile animé -->
+      <button
+        type="button"
+        id="menu-toggle"
+        class="hamburger inline-flex h-11 w-11 items-center justify-center rounded-lg border border-ink-900/15 text-ink-900 lg:hidden"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="sr-only">Menu</span>
+        <span class="hamburger-box" aria-hidden="true">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menu mobile (animé) -->
+  <nav
+    id="mobile-menu"
+    aria-label="Navigation mobile"
+    class="mobile-menu lg:hidden"
+  >
+    <ul class="container-x flex flex-col gap-1 border-t border-ink-900/10 py-4">
+      {
+        navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="mobile-link block rounded-lg px-3 py-3 font-display text-base font-medium text-ink-800 hover:bg-ink-900/5"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="mt-2 flex flex-col gap-3 px-1">
+        <a href={`tel:${site.phoneE164}`} class="btn btn-ghost w-full">
+          Appeler le {site.phone}
+        </a>
+        <a href="/#contact" class="mobile-link btn btn-primary w-full">
+          Demander un devis gratuit
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  /* Lecture seule pour lecteurs d'écran */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* --- Icône hamburger animée --- */
+  .hamburger-box {
+    position: relative;
+    display: block;
+    width: 22px;
+    height: 16px;
+  }
+  .bar {
+    position: absolute;
+    left: 0;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transition:
+      transform 0.3s ease,
+      opacity 0.2s ease;
+  }
+  .bar-1 {
+    top: 0;
+  }
+  .bar-2 {
+    top: 7px;
+  }
+  .bar-3 {
+    top: 14px;
+  }
+  .hamburger[aria-expanded="true"] .bar-1 {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .hamburger[aria-expanded="true"] .bar-2 {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  .hamburger[aria-expanded="true"] .bar-3 {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* --- Panneau du menu : ouverture/fermeture en douceur --- */
+  .mobile-menu {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    background-color: var(--color-cream-100);
+    transition:
+      max-height 0.35s ease,
+      opacity 0.25s ease;
+  }
+  .mobile-menu.is-open {
+    max-height: 30rem;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar,
+    .mobile-menu {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+
+  function setOpen(open: boolean) {
+    if (!menu || !toggle) return;
+    menu.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute(
+      "aria-label",
+      open ? "Fermer le menu" : "Ouvrir le menu",
+    );
+  }
+
+  toggle?.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    setOpen(!isOpen);
+  });
+
+  // Ferme le menu après un clic sur un lien
+  document
+    .querySelectorAll(".mobile-link")
+    .forEach((link) => link.addEventListener("click", () => setOpen(false)));
+</script>

@@ -1,0 +1,120 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+
+/**
+ * ⚠️ Mentions légales obligatoires (art. 6 LCEN).
+ * Remplacer chaque [À COMPLÉTER] par les informations réelles avant
+ * la mise en production.
+ */
+const TODO = "[À COMPLÉTER]";
+---
+
+<BaseLayout
+  path="/mentions-legales"
+  title={`Mentions légales — ${site.name} Électricien`}
+  description="Mentions légales du site de Yoann Lechalier, artisan électricien à Gaillon."
+  noBusinessSchema
+>
+  <Header />
+  <main id="contenu" class="bg-cream-100 py-16 sm:py-20">
+    <article class="container-x max-w-3xl">
+      <p class="eyebrow">
+        <span class="h-px w-8 bg-amber-600"></span>
+        Informations légales
+      </p>
+      <h1 class="mt-4 text-3xl sm:text-4xl">Mentions légales</h1>
+      <p class="mt-4 text-ink-700">
+        Conformément à la loi n° 2004-575 du 21 juin 2004 pour la confiance dans
+        l'économie numérique (LCEN).
+      </p>
+
+      <div class="prose-legal mt-10 space-y-10">
+        <section>
+          <h2 class="text-xl">1. Éditeur du site</h2>
+          <ul class="mt-3 space-y-1 text-ink-700">
+            <li><strong>Dénomination :</strong> {site.legalName}</li>
+            <li><strong>Forme juridique :</strong> {TODO} (ex : Entreprise individuelle / EI)</li>
+            <li><strong>Activité :</strong> Électricité générale</li>
+            <li><strong>Adresse :</strong> {site.address.street}, {site.address.postalCode} {site.address.city}</li>
+            <li><strong>Téléphone :</strong> {site.phone}</li>
+            <li><strong>Email :</strong> {site.email} <em>({TODO} : confirmer l'email)</em></li>
+            <li><strong>SIRET :</strong> {TODO} (14 chiffres)</li>
+            <li><strong>N° TVA intracommunautaire :</strong> {TODO} (le cas échéant)</li>
+            <li><strong>Directeur de la publication :</strong> Yoann Lechalier</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl">2. Assurance professionnelle</h2>
+          <ul class="mt-3 space-y-1 text-ink-700">
+            <li><strong>Assureur :</strong> {TODO} (nom de la compagnie)</li>
+            <li><strong>Type de couverture :</strong> Responsabilité civile professionnelle et garantie décennale {TODO}</li>
+            <li><strong>Zone géographique de la couverture :</strong> France / {site.address.department} {TODO}</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl">3. Hébergement</h2>
+          <p class="mt-3 text-ink-700">
+            Le site est hébergé par <strong>Netlify, Inc.</strong>, 512 2nd Street,
+            Suite 200, San Francisco, CA 94107, États-Unis —
+            <a href="https://www.netlify.com" class="underline" target="_blank" rel="noopener noreferrer">netlify.com</a>.
+            <br /><em>({TODO} : adapter si un autre hébergeur est utilisé.)</em>
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl">4. Propriété intellectuelle</h2>
+          <p class="mt-3 text-ink-700">
+            L'ensemble des contenus présents sur ce site (textes, logo, visuels,
+            structure) est la propriété de {site.legalName}, sauf mention
+            contraire. Toute reproduction, représentation ou diffusion, totale ou
+            partielle, sans autorisation écrite préalable est interdite.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl">5. Données personnelles (RGPD)</h2>
+          <p class="mt-3 text-ink-700">
+            Les informations transmises via le formulaire de contact (nom, email,
+            téléphone, message) sont utilisées uniquement pour répondre à votre
+            demande de devis ou de renseignement. Elles ne sont ni vendues ni
+            cédées à des tiers et sont conservées pour la durée nécessaire au
+            traitement de votre demande.
+          </p>
+          <p class="mt-3 text-ink-700">
+            Conformément au RGPD et à la loi « Informatique et Libertés », vous
+            disposez d'un droit d'accès, de rectification et de suppression de vos
+            données. Pour l'exercer, contactez-nous au {site.phone} ou par email
+            à {site.email}.
+          </p>
+          <p class="mt-3 text-ink-700">
+            Le traitement des formulaires est assuré par le service
+            <strong>Netlify Forms</strong>. Le site n'utilise pas de cookies de
+            suivi publicitaire.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl">6. Responsabilité</h2>
+          <p class="mt-3 text-ink-700">
+            {site.legalName} s'efforce d'assurer l'exactitude des informations
+            diffusées sur ce site, sans toutefois pouvoir en garantir
+            l'exhaustivité. Les informations sont données à titre indicatif et
+            sont susceptibles d'évoluer.
+          </p>
+        </section>
+
+        <p class="text-sm text-ink-700/80">Dernière mise à jour : {TODO}.</p>
+      </div>
+
+      <div class="mt-12">
+        <a href="/" class="btn btn-ghost">← Retour à l'accueil</a>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>

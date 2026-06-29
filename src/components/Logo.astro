@@ -1,0 +1,74 @@
+---
+/**
+ * Logo Yoann Lechalier — Réhabilitation Électrique.
+ * Design SVG maison, minimaliste : un écu arrondi noir (confiance, ancrage)
+ * enserrant un éclair or (énergie électrique).
+ *
+ * Props :
+ *  - variant : "full" (symbole + texte) | "mark" (symbole seul)
+ *  - tone    : "dark" (pour fond clair) | "light" (pour fond sombre)
+ */
+interface Props {
+  variant?: "full" | "mark";
+  tone?: "dark" | "light";
+  class?: string;
+}
+const { variant = "full", tone = "dark", class: className = "" } = Astro.props;
+
+const textColor = tone === "light" ? "#FAFAFA" : "#18181B";
+const subColor = tone === "light" ? "#F6B541" : "#D98509";
+---
+
+<span class={`inline-flex items-center gap-2.5 ${className}`} aria-hidden="false">
+  <!-- Symbole -->
+  <svg
+    width="40"
+    height="40"
+    viewBox="0 0 48 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="Logo Yoann Lechalier Électricien"
+    class="shrink-0"
+  >
+    <!-- Écu arrondi : confiance, ancrage -->
+    <path
+      d="M24 2.5 L40.5 8 V24 C40.5 35 33 42.5 24 45.5 C15 42.5 7.5 35 7.5 24 V8 Z"
+      fill="#18181B"
+    />
+    <path
+      d="M24 2.5 L40.5 8 V24 C40.5 35 33 42.5 24 45.5 C15 42.5 7.5 35 7.5 24 V8 Z"
+      stroke="#F4A024"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+      opacity="0.9"
+    />
+    <!-- Éclair central, en or -->
+    <path
+      d="M26.5 11 L17.5 26 H23 L21 37 L31 21.5 H25.5 Z"
+      fill="#F4A024"
+      stroke="#FDEECD"
+      stroke-width="0.6"
+      stroke-linejoin="round"
+    />
+  </svg>
+
+  {
+    variant === "full" && (
+      <span class="flex flex-col leading-none">
+        <span
+          class="font-display font-bold tracking-tight text-[1.05rem] sm:text-[1.15rem]"
+          style={`color:${textColor}`}
+        >
+          Yoann Lechalier
+        </span>
+        <span
+          class="font-display font-semibold uppercase tracking-[0.18em] text-[0.6rem] sm:text-[0.62rem]"
+          style={`color:${subColor}`}
+        >
+          Réhabilitation Électrique
+        </span>
+      </span>
+    )
+  }
+</span>

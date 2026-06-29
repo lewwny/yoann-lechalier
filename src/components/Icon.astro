@@ -1,0 +1,41 @@
+---
+/**
+ * Icônes de services, dessinées en SVG (stroke), style ligne cohérent.
+ * Usage : <Icon name="renovation" />
+ */
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: className = "h-7 w-7" } = Astro.props;
+
+// Chaque entrée = le contenu interne d'un <svg> 24x24, stroke currentColor.
+const icons: Record<string, string> = {
+  // Installation : maison + éclair
+  installation: `<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M12.5 11l-2.5 4h3l-2 4"/>`,
+  // Conformité / sécurisation : bouclier + check
+  conformite: `<path d="M12 3 5 6v5c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6z"/><path d="M9.5 12.5 11.5 15l3.5-4"/>`,
+  // Éclairage : ampoule
+  eclairage: `<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.5 1 2.5h6c0-1 .4-1.9 1-2.5A6 6 0 0 0 12 3z"/>`,
+  // Dépannage : éclair
+  depannage: `<path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13z"/>`,
+  // Chauffage : radiateur
+  chauffage: `<rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M7 7v12"/><path d="M11 7v12"/><path d="M15 7v12"/><path d="M8 4c0 1-1 1.5-1 2.5M12 4c0 1-1 1.5-1 2.5M16 4c0 1-1 1.5-1 2.5"/>`,
+  // Solutions connectées : maison + ondes wifi
+  connecte: `<path d="M4 11.5 12 5l8 6.5"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-4h4v4"/><path d="M9.5 13.5a3.5 3.5 0 0 1 5 0"/>`,
+};
+
+const content = icons[name] ?? icons.depannage;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  set:html={content}
+/>

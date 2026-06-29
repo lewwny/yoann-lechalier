@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap généré par @astrojs/sitemap au build
+Sitemap: https://www.balanca-jerome.fr/sitemap-index.xml
